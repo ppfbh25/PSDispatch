@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a84ff">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recruitment App</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8fc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      background: white;
+      padding: 30px 20px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 28px;
+      color: #222;
+    }
+
+    p {
+      margin-bottom: 25px;
+      color: #666;
+      font-size: 15px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      max-width: 280px;
+      margin: 12px auto;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #0078d4;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: white;
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+      text-align: center;
+    }
+
+    .modal-box h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .modal-box p {
+      margin-bottom: 18px;
+      color: #666;
+    }
+
+    .modal-box input {
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .secondary-btn {
+      background-color: #777;
+    }
+
+    .secondary-btn:hover {
+      background-color: #555;
+    }
+
+    .error {
+      color: #d93025;
+      font-size: 14px;
+      margin-top: -6px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      .container,
+      .modal-box {
+        border-radius: 12px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      button {
+        font-size: 15px;
+        padding: 13px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Recruitment App</h2>
+    <p>Interview Management App</p>
+    <button onclick="openPasswordModal()">Start / 開始</button>
+  </div>
+
+  <div class="modal" id="passwordModal">
+    <div class="modal-box">
+      <h3>Password / パスワード</h3>
+      <p>Please enter the password</p>
+
+      <input
+        type="password"
+        id="passwordInput"
+        placeholder="Enter password"
+        onkeydown="handlePasswordEnter(event)"
+      >
+
+      <div class="error" id="passwordError">Incorrect password / Contraseña incorrecta</div>
+
+      <button onclick="validatePassword()">Enter / Ingresar</button>
+      <button class="secondary-btn" onclick="closePasswordModal()">Cancel / Cancelar</button>
+    </div>
+  </div>
+
+  <script src="config.js?v=20260427b"></script>
+  <script>
+    function openPasswordModal() {
+      document.getElementById("passwordModal").style.display = "flex";
+      document.getElementById("passwordError").style.display = "none";
+      document.getElementById("passwordInput").value = "";
+
+      setTimeout(function () {
+        document.getElementById("passwordInput").focus();
+      }, 100);
+    }
+
+    function closePasswordModal() {
+      document.getElementById("passwordModal").style.display = "none";
+    }
+
+    function validatePassword() {
+      const input = document.getElementById("passwordInput").value.trim();
+
+      if (input === APP_PASSWORD) {
+        sessionStorage.setItem("appAuth", "ok");
+        window.location.href = "menu.html";
+      } else {
+        document.getElementById("passwordError").style.display = "block";
+      }
+    }
+
+    function handlePasswordEnter(event) {
+      if (event.key === "Enter") {
+        validatePassword();
+      }
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./service-worker.js")
+          .then(function () {
+            console.log("Service Worker registrado");
+          })
+          .catch(function (error) {
+            console.log("Error registrando Service Worker:", error);
+          });
+      });
+    }
+  </script>
+</body>
+</html>

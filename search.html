@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a84ff">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8fc;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      padding: 28px 22px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 24px;
+      font-size: 28px;
+      color: #222;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input,
+    select,
+    button {
+      width: 100%;
+      font-size: 15px;
+      border-radius: 10px;
+    }
+
+    input,
+    select {
+      padding: 12px;
+      margin-bottom: 16px;
+      border: 1px solid #d0d7de;
+      background: #fff;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #0078d4;
+      box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.12);
+    }
+
+    button {
+      padding: 14px 18px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      background-color: #0078d4;
+      color: white;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .home-btn {
+      flex: 1 1 180px;
+      max-width: 200px;
+      background-color: #6b7280;
+    }
+
+    .home-btn:hover {
+      background-color: #4b5563;
+    }
+
+    .close-btn {
+      flex: 1 1 180px;
+      max-width: 200px;
+      background-color: #dc2626;
+    }
+
+    .close-btn:hover {
+      background-color: #b91c1c;
+    }
+
+    .search-btn {
+      margin-top: 8px;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 14px;
+      }
+
+      .card {
+        padding: 22px 16px;
+        border-radius: 12px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      input,
+      select,
+      button {
+        font-size: 14px;
+      }
+
+      .home-btn,
+      .close-btn {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="top-actions">
+      <button class="home-btn" onclick="goHome()">Home / ホーム</button>
+      <button class="close-btn" onclick="closeApp()">Close App / 閉じる</button>
+    </div>
+
+    <div class="card">
+      <h2>Search Candidates / 検索</h2>
+
+      <label for="skill">Skill / スキル</label>
+      <input id="skill" type="text">
+
+      <label for="pref">Prefecture / 都道府県</label>
+      <select id="pref">
+        <option value="">All</option>
+      </select>
+
+      <label for="ageMin">Age Range / 年齢範囲</label>
+      <input id="ageMin" type="number" placeholder="Min / 最小">
+      <input id="ageMax" type="number" placeholder="Max / 最大">
+
+      <button class="search-btn" onclick="search()">Search / 検索</button>
+    </div>
+  </div>
+
+  <script src="config.js?v=20260427b"></script>
+  <script src="app.js?v=20260427b"></script>
+</body>
+</html>

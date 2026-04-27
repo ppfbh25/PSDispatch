@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a84ff">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8fc;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .page {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .card-wrapper {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      padding: 28px 22px;
+    }
+    h2 {
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 16px;
+      font-size: 28px;
+      color: #222;
+    }
+    .top-actions, .action-grid, .modal-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 15px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+      background-color: #0078d4;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    button:hover {
+      background-color: #005fa3;
+      transform: translateY(-1px);
+    }
+    button:active { transform: translateY(0); }
+    .home-btn { flex: 1 1 180px; max-width: 200px; background-color: #6b7280; }
+    .home-btn:hover { background-color: #4b5563; }
+    .search-btn { flex: 1 1 180px; max-width: 220px; background-color: #0f766e; }
+    .search-btn:hover { background-color: #115e59; }
+    .close-btn { flex: 1 1 180px; max-width: 200px; background-color: #dc2626; }
+    .close-btn:hover { background-color: #b91c1c; }
+    .preview-btn { flex: 1 1 220px; background-color: #0891b2; }
+    .preview-btn:hover { background-color: #0e7490; }
+    .share-btn { flex: 1 1 220px; background-color: #2563eb; }
+    .share-btn:hover { background-color: #1d4ed8; }
+    .selected-btn { flex: 1 1 220px; background-color: #7c3aed; }
+    .selected-btn:hover { background-color: #6d28d9; }
+    .profile-btn { flex: 1 1 220px; background-color: #ea580c; }
+    .profile-btn:hover { background-color: #c2410c; }
+    .cancel-btn { background-color: #64748b; }
+    .cancel-btn:hover { background-color: #475569; }
+    .selection-status {
+      text-align: right;
+      color: #475569;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .result-card {
+      border: 1px solid #dbe2ea;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fdfefe;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .result-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+    .result-header {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+    }
+    .result-select-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #334155;
+      font-size: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .result-checkbox {
+      width: 18px;
+      height: 18px;
+      accent-color: #0078d4;
+    }
+    .result-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: #1f2937;
+      margin-bottom: 8px;
+    }
+    .result-line {
+      color: #4b5563;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+    .empty-message {
+      text-align: center;
+      color: #666;
+      padding: 20px 10px;
+      font-size: 16px;
+    }
+    .helper-text {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow: auto;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      padding: 24px;
+    }
+    .modal-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      color: #0f172a;
+      text-align: center;
+    }
+    .modal-subtitle {
+      margin: 0 0 18px;
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+    }
+    .preview-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 18px;
+    }
+    .preview-panel {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      background: #f8fafc;
+    }
+    .preview-section-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 8px 12px;
+      font-size: 14px;
+      color: #334155;
+    }
+    .preview-grid strong { color: #0f172a; }
+    .preview-block {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #dbe2ea;
+    }
+    .preview-block p {
+      margin: 0;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      color: #334155;
+      font-size: 14px;
+    }
+    .photo-preview {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: white;
+      color: #64748b;
+      font-size: 14px;
+      text-align: center;
+      padding: 12px;
+    }
+    .photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    @media (max-width: 480px) {
+      body { padding: 14px; }
+      .card-wrapper {
+        padding: 22px 16px;
+        border-radius: 12px;
+      }
+      h2 { font-size: 24px; }
+      button { font-size: 14px; }
+      .home-btn, .search-btn, .close-btn, .preview-btn, .share-btn, .selected-btn, .profile-btn {
+        max-width: 100%;
+      }
+      .selection-status { text-align: left; }
+      .preview-layout { grid-template-columns: 1fr; }
+      .preview-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-actions">
+      <button class="home-btn" onclick="goHome()">Home / ホーム</button>
+      <button class="search-btn" onclick="goToSearch()">Back to Search / 検索へ戻る</button>
+      <button class="close-btn" onclick="closeApp()">Close App / 閉じる</button>
+    </div>
+
+    <div class="card-wrapper">
+      <h2>Results / 結果</h2>
+      <div class="helper-text">Tap a card to edit. Use the checkbox to include candidates in export actions. / カードを押すと編集、チェックで出力対象を選択できます。</div>
+      <div id="selectedCount" class="selection-status">Selected: 0 / 選択数: 0</div>
+
+      <div class="action-grid">
+        <button class="preview-btn" onclick="openProfilePreview()">Preview Profile / プレビュー</button>
+        <button class="share-btn" onclick="shareAllResults()">Share All Results / 全結果共有</button>
+        <button class="selected-btn" onclick="exportSelectedResults()">Export Selected / 選択出力</button>
+        <button class="profile-btn" onclick="promptProfilePhoto()">Export Profile / プロフィール出力</button>
+      </div>
+
+      <input id="profilePhotoInput" type="file" name="photo" accept="image/*" style="display:none" onchange="handleProfilePhotoSelected(event)">
+
+      <div id="list"></div>
+
+    </div>
+  </div>
+
+  <div id="profilePreviewModal" class="modal-overlay">
+    <div class="modal-card">
+      <h3 class="modal-title">Profile Preview / プレビュー</h3>
+      <p class="modal-subtitle">Review the candidate information and photo before exporting the professional CV.</p>
+
+      <div class="preview-layout">
+        <div class="preview-panel">
+          <div class="preview-section-title">Exported Information / 出力内容</div>
+          <div id="previewGrid" class="preview-grid"></div>
+          <div id="previewBlocks"></div>
+        </div>
+
+        <div class="preview-panel">
+          <div class="preview-section-title">Photo / 写真</div>
+          <div id="photoPreview" class="photo-preview">No photo selected / 写真未選択</div>
+          <div style="margin-top:12px">
+            <button type="button" onclick="triggerPreviewPhotoInput()">Choose Photo / 写真選択</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="profile-btn" type="button" onclick="confirmProfileExport()">Export Profile / プロフィール出力</button>
+        <button class="cancel-btn" type="button" onclick="closeProfilePreview()">Close / 閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js?v=20260427b"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="app.js?v=20260427b"></script>
+</body>
+</html>

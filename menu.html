@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a84ff">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Menu</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8fc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      background: white;
+      padding: 30px 20px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 28px;
+      color: #222;
+    }
+
+    p {
+      margin-bottom: 30px;
+      color: #666;
+      font-size: 15px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      max-width: 280px;
+      margin: 12px auto;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #0078d4;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .close-btn {
+      background-color: #dc2626;
+    }
+
+    .close-btn:hover {
+      background-color: #b91c1c;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 24px 16px;
+        border-radius: 12px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      button {
+        font-size: 15px;
+        padding: 13px 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Main Menu / メインメニュー</h2>
+    <p>Interview Management App</p>
+
+    <button onclick="goForm()">Fill CV / 面接入力</button>
+    <button onclick="goSearch()">Search Candidates / 検索</button>
+    <button class="close-btn" onclick="closeApp()">Close App / 閉じる</button>
+  </div>
+
+  <script>
+    function goForm() {
+      window.location.href = "form.html";
+    }
+
+    function goSearch() {
+      window.location.href = "search.html";
+    }
+
+    function closeApp() {
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
